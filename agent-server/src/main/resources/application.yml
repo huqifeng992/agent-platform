@@ -1,0 +1,26 @@
+spring:
+  application:
+    name: agent-platform
+
+server:
+  port: 8080
+
+agent:
+  llm:
+    # openai = OpenAI 兼容协议（DeepSeek / 通义千问兼容模式 / OpenAI / Ollama 等）；fake = 离线演示网关
+    provider: ${LLM_PROVIDER:openai}
+    base-url: ${LLM_BASE_URL:https://api.deepseek.com/v1}
+    api-key: ${LLM_API_KEY:}
+    model-name: ${LLM_MODEL:deepseek-chat}
+    temperature: ${LLM_TEMPERATURE:0.0}
+    max-tokens: ${LLM_MAX_TOKENS:1200}
+    timeout-seconds: ${LLM_TIMEOUT_SECONDS:60}
+    max-retries: ${LLM_MAX_RETRIES:1}
+  max-attempts: ${AGENT_MAX_ATTEMPTS:3}
+  dataset-size: ${AGENT_DATASET_SIZE:50000}
+  seed: ${AGENT_SEED:42}
+  sample-size: ${AGENT_SAMPLE_SIZE:5}
+
+logging:
+  level:
+    root: INFO

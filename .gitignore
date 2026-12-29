@@ -11,9 +11,10 @@ target/
 .classpath
 .project
 
-# Node (frontend, later phases)
+# Node / frontend
 node_modules/
 dist/
+agent-server/src/main/resources/static/
 
 # OS / env
 .DS_Store
