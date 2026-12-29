@@ -20,3 +20,6 @@ agent-server/src/main/resources/static/
 .DS_Store
 .env
 *.log
+
+# Local secrets (Spring Boot auto-loads ./config/application.yml)
+/config/

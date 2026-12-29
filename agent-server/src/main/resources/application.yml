@@ -20,6 +20,9 @@ agent:
   dataset-size: ${AGENT_DATASET_SIZE:50000}
   seed: ${AGENT_SEED:42}
   sample-size: ${AGENT_SAMPLE_SIZE:5}
+  plan:
+    unit-cost-yuan: ${AGENT_PLAN_UNIT_COST:0.5}
+    budget-cap-yuan: ${AGENT_PLAN_BUDGET_CAP:50000}
 
 logging:
   level:

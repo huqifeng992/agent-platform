@@ -10,6 +10,7 @@ import org.springframework.boot.context.properties.ConfigurationProperties;
  * @param datasetSize 启动时生成的合成用户数量
  * @param seed        合成数据随机种子
  * @param sampleSize  试算结果返回的样本用户数量
+ * @param plan        方案提交的合规护栏策略（单人成本、预算上限）
  */
 @ConfigurationProperties(prefix = "agent")
 public record AgentProperties(
@@ -17,12 +18,14 @@ public record AgentProperties(
         int maxAttempts,
         int datasetSize,
         long seed,
-        int sampleSize
+        int sampleSize,
+        Plan plan
 ) {
     public AgentProperties {
         maxAttempts = maxAttempts <= 0 ? 3 : maxAttempts;
         datasetSize = datasetSize <= 0 ? 50_000 : datasetSize;
         sampleSize = sampleSize < 0 ? 5 : sampleSize;
+        plan = plan == null ? new Plan(0.5, 50_000.0) : plan;
     }
 
     /**
@@ -45,5 +48,12 @@ public record AgentProperties(
             int timeoutSeconds,
             int maxRetries
     ) {
+    }
+
+    /**
+     * @param unitCostYuan  预估单人权益成本（元/人）
+     * @param budgetCapYuan 单次方案预算上限（元）
+     */
+    public record Plan(double unitCostYuan, double budgetCapYuan) {
     }
 }
