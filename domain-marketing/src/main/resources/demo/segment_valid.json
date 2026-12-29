@@ -1,0 +1,12 @@
+{
+  "version": "1.0",
+  "logic": "AND",
+  "conditions": [
+    {"tag": "user.gender", "op": "EQ", "value": "F"},
+    {"tag": "user.city", "op": "IN", "value": ["上海"]},
+    {"tag": "behavior.browse_category_30d", "op": "CONTAINS", "value": "母婴"},
+    {"tag": "order.paid_order_count_7d", "op": "EQ", "value": 0},
+    {"tag": "coupon.claimed_7d", "op": "EQ", "value": 0}
+  ],
+  "maxReach": 100000
+}

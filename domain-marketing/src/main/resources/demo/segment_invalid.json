@@ -1,0 +1,11 @@
+{
+  "version": "1.0",
+  "logic": "AND",
+  "conditions": [
+    {"tag": "user.gender", "op": "GT", "value": 1},
+    {"tag": "user.city", "op": "EQ", "value": "东京"},
+    {"tag": "user.income_level", "op": "GTE", "value": 10000},
+    {"tag": "risk.blacklist", "op": "EQ", "value": false}
+  ],
+  "maxReach": 0
+}

@@ -1,0 +1,21 @@
+# Maven
+target/
+*.class
+*.jar
+
+# IDE
+.idea/
+*.iml
+.vscode/
+.settings/
+.classpath
+.project
+
+# Node (frontend, later phases)
+node_modules/
+dist/
+
+# OS / env
+.DS_Store
+.env
+*.log

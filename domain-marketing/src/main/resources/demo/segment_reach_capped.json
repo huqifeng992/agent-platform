@@ -1,0 +1,10 @@
+{
+  "version": "1.0",
+  "logic": "AND",
+  "conditions": [
+    {"tag": "user.gender", "op": "EQ", "value": "F"},
+    {"tag": "user.member_level", "op": "IN", "value": ["SILVER", "GOLD", "PLATINUM"]},
+    {"tag": "consent.marketing_opt_out", "op": "EQ", "value": false}
+  ],
+  "maxReach": 500
+}
